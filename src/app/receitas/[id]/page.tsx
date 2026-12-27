@@ -3,6 +3,8 @@ import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import { recipes } from "@/lib/data";
 import { notFound } from "next/navigation";
+import InfoPill from "@/components/infoPill";
+import PreparationStep from "@/components/preparationStep";
 
 interface RecipePageParams {
     params: {
@@ -45,8 +47,11 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
                         <p>{recipe.description}</p>
 
                         {/* infos de preparo */}
-                        <div>
-                            {/* TODO componentes */}
+                        <div className="flex gap-4">
+                            <InfoPill title="Preparo" info={recipe.prepTime} />
+                            <InfoPill title="Cozimento" info={recipe.cookTime} />
+                            <InfoPill title="Porções" info={recipe.servings} />
+                            <InfoPill title="Categoria" info={recipe.category} />
                         </div>
 
                         {/* colunas */}
@@ -58,7 +63,7 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
                                 {/* ingredientes */}
                                 <ul className="list-disc list-inside space-y-2">
                                     {recipe.ingredients.map((ingredient) => (
-                                        <li className="marker:text-orange-500">{ingredient}</li>
+                                        <li key={ingredient} className="marker:text-orange-500">{ingredient}</li>
                                     ))}
                                 </ul>
                             </div>
@@ -66,7 +71,13 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
                             {/* preparo */}
                             <div>
                                 <h2 className="text-xl font-bold mb-4">Modo de preparo</h2>
-                                {/* TODO */}
+
+                                <ol className="space-y-4">
+                                    {recipe.instructions.map((instruction, index) => (
+
+                                        <PreparationStep key={instruction} index={index + 1} description={instruction} />
+                                    ))}
+                                </ol>
                             </div>
                         </div>
                     </div>
