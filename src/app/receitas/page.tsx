@@ -1,3 +1,6 @@
+import RecipeCard from "@/components/recipeCard";
+import { recipes } from "@/lib/data";
+
 export default function ReceitasPage() {
 
     return (
@@ -7,8 +10,10 @@ export default function ReceitasPage() {
 
                 <h1 className="text-3xl font-bold">Todas as receitas</h1>
 
-                <div>
-
+                <div className=" grid grid-cols-3 gap-8 mt-8">
+                    {recipes.map((recipe) => (
+                        <RecipeCard />
+                    ))}
                 </div>
             </div>
         </main>
