@@ -20,7 +20,7 @@ export default function RecipeCard({ recipe }: RecipeCardProps) {
                         fill />
                 </div>
 
-                <div className="flex flex-col p-4 gap-2">
+                <div className="flex flex-col p-4 gap-2 items-center text-center">
                     <h3 className="text-lg font-bold">{recipe.title}</h3>
                     <p>{recipe.description}</p>
                 </div>

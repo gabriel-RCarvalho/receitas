@@ -29,7 +29,7 @@ export default function Home() {
         <div className="flex flex-col items-center container mx-auto gap-8">
           <h2 className="text-lg font-bold">Receitas em destaque</h2>
 
-          <div className="grid grid-flow-row grid-cols-1 sm:flex w-full gap-8 max-[640px]:max-w-75">
+          <div className="grid grid-flow-row grid-cols-1 sm:flex w-full gap-8 min-[320px]:max-[450px]:max-w-75 min-[450px]:max-[640px]:max-w-107.5">
             {featureRecipes.map((recipe) => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}
