@@ -12,6 +12,7 @@ interface RecipePageParams {
     }
 }
 
+export const instant = false;
 export default async function ReceitaPage({ params }: RecipePageParams) {
 
     const { id } = await params;
