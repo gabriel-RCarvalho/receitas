@@ -12,6 +12,7 @@ interface RecipePageParams {
     }
 }
 
+export const instant = false;
 export default async function ReceitaPage({ params }: RecipePageParams) {
 
     const { id } = await params;
@@ -25,13 +26,13 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
     return (
 
         <main className="grow text-black bg-white py-8">
-            <div className="container mx-auto">
+            <div className="max-[640px]:flex max-[640px]:flex-col max-[640px]:items-center container mx-auto">
                 <Link className="flex text-orange-500 hover:text-orange-700 mb-8" href="/receitas">
                     <ChevronLeft />
                     Voltar para receitas
                 </Link>
 
-                <section className="rounded-lg overflow-hidden shadow-md">
+                <section className="rounded-lg overflow-hidden shadow-md min-[320px]:max-[450px]:max-w-75 min-[450px]:max-[640px]:max-w-107.5">
                     {/* imagem */}
                     <div className="relative h-96 w-full">
                         <Image
@@ -43,11 +44,14 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
 
                     {/* descrição */}
                     <div className="flex flex-col gap-6 p-6">
-                        <h1 className="text-3xl font-bold">{recipe.title}</h1>
-                        <p>{recipe.description}</p>
+
+                        <div className="max-[640px]:items-center max-[640px]:text-center">
+                            <h1 className="text-3xl font-bold">{recipe.title}</h1>
+                            <p>{recipe.description}</p>
+                        </div>
 
                         {/* infos de preparo */}
-                        <div className="flex gap-4">
+                        <div className="grid grid-cols-2  sm:flex gap-4">
                             <InfoPill title="Preparo" info={recipe.prepTime} />
                             <InfoPill title="Cozimento" info={recipe.cookTime} />
                             <InfoPill title="Porções" info={recipe.servings} />
@@ -55,10 +59,10 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
                         </div>
 
                         {/* colunas */}
-                        <div className="grid grid-cols-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 ">
 
-                            <div>
-                                <h2 className="text-xl font-bold mb-4">Ingredientes</h2>
+                            <div className="pb-8">
+                                <h2 className="text-xl font-bold mb-4 max-[640px]:items-center max-[640px]:text-center">Ingredientes</h2>
 
                                 {/* ingredientes */}
                                 <ul className="list-disc list-inside space-y-2">
@@ -69,8 +73,8 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
                             </div>
 
                             {/* preparo */}
-                            <div>
-                                <h2 className="text-xl font-bold mb-4">Modo de preparo</h2>
+                            <div className="pb-8">
+                                <h2 className="text-xl font-bold mb-4 max-[640px]:items-center max-[640px]:text-center">Modo de preparo</h2>
 
                                 <ol className="space-y-4">
                                     {recipe.instructions.map((instruction, index) => (
