@@ -10,11 +10,11 @@ export default function Home() {
 
   return (
 
-    <main className="grow text-black bg-white">
+    <main className="grow text-black bg-white text-sm ">
 
       {/* hero */}
       <section className="bg-orange-50 py-12">
-        <div className="flex flex-col gap-6 items-center container mx-auto">
+        <div className="flex flex-col gap-6 items-center text-center container mx-auto">
           <h1 className="text-5xl font-bold">Receitas deliciosas</h1>
           <p className="text-xl">Descubra receitas simples e saborosas para todas as ocasiões</p>
 
@@ -29,7 +29,7 @@ export default function Home() {
         <div className="flex flex-col items-center container mx-auto gap-8">
           <h2 className="text-lg font-bold">Receitas em destaque</h2>
 
-          <div className="flex w-full gap-8">
+          <div className="grid grid-flow-row grid-cols-1 sm:flex w-full gap-8 max-[640px]:max-w-75">
             {featureRecipes.map((recipe) => (
               <RecipeCard key={recipe.id} recipe={recipe} />
             ))}

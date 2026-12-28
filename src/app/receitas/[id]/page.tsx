@@ -25,13 +25,13 @@ export default async function ReceitaPage({ params }: RecipePageParams) {
     return (
 
         <main className="grow text-black bg-white py-8">
-            <div className="container mx-auto">
+            <div className="max-[640px]:flex max-[640px]:flex-col max-[640px]:items-center container mx-auto">
                 <Link className="flex text-orange-500 hover:text-orange-700 mb-8" href="/receitas">
                     <ChevronLeft />
                     Voltar para receitas
                 </Link>
 
-                <section className="rounded-lg overflow-hidden shadow-md">
+                <section className="rounded-lg overflow-hidden shadow-md min-[320px]:max-[450px]:max-w-75 min-[450px]:max-[640px]:max-w-107.5">
                     {/* imagem */}
                     <div className="relative h-96 w-full">
                         <Image
